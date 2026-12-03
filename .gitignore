@@ -17,3 +17,9 @@ desktop.ini
 # Secrets. Never commit these.
 .Renviron
 .env
+
+# Course data, and every file that holds its text: licensed for coursework, never redistributed
+data/mod05-E02-*.csv
+data/nms-*.csv
+data/derived/*-coding-sheet.csv
+data/derived/*-source.csv
