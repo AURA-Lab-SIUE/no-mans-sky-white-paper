@@ -1,0 +1,12 @@
+# Reflection {.unnumbered}
+
+<!--
+WHAT GOES HERE (Reflection row, 10 points)
+
+One paragraph that names all three:
+- what proved harder than you expected,
+- what your data could not answer,
+- what a second attempt would change.
+-->
+
+The hardest part of this study was a boundary that the codebook did not foresee. The pilot added change as a main subject, and the history frame was coded as a separate variable, but in the sample the two nearly coincided: almost every review about change also referred to the game's history, which made H2 much harder to read than planned. The data could not answer the question behind the theory. A review shows what its writer mentioned, not what they expected before they played, and nothing in the dataset records whether a writer played at launch; nor can reviews speak for the players who never write one. A second attempt would change three things. It would define the history frame and the change code so that they cannot overlap, or register in advance a test of H2 that holds the main subject constant. It would sample the reviews that do not recommend the game at a higher rate, since the themes behind RQ1 came from only 25 of 165 reviews. And it would put a human coder beside the two AI runs from the start, rather than at a later date.

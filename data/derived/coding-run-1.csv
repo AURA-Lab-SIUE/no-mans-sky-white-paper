@@ -1,0 +1,166 @@
+row_id,history_frame,main_subject,developer_eval,fit_note
+S002,no,content,none,
+S007,no,content,none,"main_subject: non-regret of purchase skipped as a bare verdict (value needs price), content wins"
+S013,no,content,none,"main_subject tie between content and other, content first in text"
+S020,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S035,yes,change,positive,main_subject: developer praise for the turnaround counted for developer and change
+S038,yes,developer,negative,developer_eval closing statement: commendation for support outweighed by closing refusal of benefit of the doubt
+S041,yes,change,none,
+S042,yes,change,positive,"main_subject tie between change and content, change named first in the shared unit; developer_eval closing statement forgives past absence"
+S047,yes,value,none,
+S049,yes,developer,positive,"developer_eval present-conduct rule: past marketing blamed, present commitment praised"
+S056,yes,change,none,
+S069,yes,content,positive,"developer_eval present-conduct rule: launch failure blamed, present dedication praised"
+S070,no,content,none,
+S079,yes,performance,negative,"developer_eval closing statement: capability praised, closing shame judgment wins"
+S082,yes,developer,positive,
+S089,yes,content,positive,"main_subject tie between content and change, content named first in the shared unit"
+S091,yes,developer,positive,
+S093,yes,change,none,"main_subject tie between change and content, change first in text"
+S097,no,other,none,not readable
+S098,yes,other,positive,"main_subject three-way tie between other, developer, and change, other first in text"
+S099,no,change,none,"main_subject tie between change and content, change named first in the shared unit"
+S104,no,content,none,
+S112,yes,change,positive,
+S113,no,content,none,
+S115,yes,change,none,
+S117,yes,content,positive,
+S120,no,value,none,"main_subject tie between value and content, value first in text; opening verdict skipped"
+S125,yes,content,positive,"no rule: history_frame read from a generic statement that products take time to transform, applied to this game"
+S126,no,performance,none,
+S127,yes,change,none,"main_subject tie between change and content, change first in text"
+S129,no,developer,positive,developer_eval closing statement: dislike of one developer change outweighed by closing defense of the developers
+S131,yes,developer,positive,
+S138,no,content,none,
+S140,yes,change,positive,"main_subject tie between change and developer, change named first in the shared unit"
+S142,yes,performance,positive,"developer_eval present-conduct rule: early failure to deliver, present continued development praised"
+S144,no,content,none,"history_frame: improvement credited to the single current update, compared only with the version before"
+S155,yes,value,none,
+S161,yes,content,positive,
+S162,no,content,none,
+S174,yes,developer,positive,"main_subject tie between developer, change, and content, developer named first in text"
+S175,yes,change,positive,
+S178,yes,developer,negative,"main_subject tie between developer, change, other, and content, developer first in text"
+S187,yes,change,positive,"developer_eval present-conduct rule: botched release blamed, present work praised"
+S189,yes,content,negative,
+S198,no,performance,negative,
+S202,yes,content,positive,
+S209,yes,content,none,
+S211,yes,change,none,
+S216,yes,content,none,
+S221,no,content,positive,"main_subject boundary rule: vanishing markers read as design wishes (content), not defects"
+S226,yes,content,positive,developer_eval present-conduct rule: early-access second-guess outweighed by praise of continued work
+S229,yes,change,positive,"main_subject tie between change, developer, and content, change named first in the shared unit"
+S230,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S235,yes,value,none,"main_subject tie between value and change in a single unit, value named first"
+S238,yes,content,positive,"main_subject tie between content and value, content first in text"
+S273,no,content,none,"main_subject tie between content and performance, content first in text"
+S275,no,content,none,"no rule: metaphor of changed perception names no earlier state of the game, history_frame fallback no"
+S299,yes,developer,positive,"main_subject: each repeated line counted as a unit naming developer and change, developer leads performance"
+S312,no,content,none,
+S320,no,content,none,
+S330,no,performance,none,
+S332,yes,developer,positive,"developer_eval present-conduct rule: launch false advertising blamed, continued support praised"
+S334,yes,value,none,
+S337,yes,developer,none,"main_subject tie between developer, change, and content, developer named first in the shared unit"
+S356,yes,change,positive,"main_subject tie between change, developer, and content, change named first in the shared unit"
+S367,no,content,none,
+S368,no,content,none,
+S371,yes,developer,positive,"main_subject tie between developer and content, developer first in text"
+S374,no,performance,none,
+S379,yes,content,negative,history_frame (b): a control problem dated three years back counts as an early bug
+S380,yes,performance,positive,"history_frame (b): unspecified earlier state read as improvement over time, not the version just before"
+S382,yes,change,none,"main_subject tie between change and content, change first in text; developer_eval none because lies and promises name no agent"
+S384,yes,content,negative,"no rule: comeback claim attributed to others, writer asserts the game is still what it was"
+S391,yes,content,none,
+S393,yes,content,positive,"main_subject tie between content and developer, content first in text"
+S399,yes,content,positive,
+S400,yes,content,none,
+S401,yes,content,none,
+S403,no,performance,none,
+S409,no,performance,none,
+S410,yes,content,mixed,"developer_eval: present judgment both grants a comeback and withholds a full pardon, no resolving closing statement"
+S415,yes,content,positive,"developer_eval present-conduct rule: disappointment in the company at release, present restoration praised"
+S417,yes,performance,none,history_frame (b): the game a few patches ago described as blocked by bugs
+S418,yes,developer,positive,
+S421,no,developer,positive,
+S422,yes,developer,positive,
+S426,no,performance,none,
+S430,yes,change,none,
+S431,yes,content,positive,developer_eval closing statement: past lies and lingering distrust resolved by closing respect
+S438,no,performance,none,"main_subject tie between performance and other, performance first in text; silent forums are not the developer"
+S439,no,content,none,
+S440,no,developer,negative,
+S442,yes,developer,positive,
+S444,yes,content,none,
+S445,no,content,positive,"developer_eval: conditional criticism not counted as a judgment, applause for effort counted"
+S451,yes,content,positive,
+S455,yes,performance,none,"history_frame: years since release date the game and its price; main_subject tie between performance, value, and content, performance first in text"
+S456,yes,content,positive,
+S460,no,content,none,"main_subject boundary rule: the boundary warning complaint read as design (content), not defect"
+S461,no,content,none,"main_subject tie between content and performance, content first in text"
+S462,no,content,mixed,"main_subject tie between content, developer, and performance, content first in text; developer_eval: delay blamed and excused, no summary judgment"
+S463,yes,content,positive,
+S468,no,performance,none,"main_subject tie between performance and value in a single unit, performance named first"
+S471,yes,content,positive,
+S476,no,performance,none,
+S484,no,performance,positive,
+S492,yes,change,none,"main_subject tie between change and performance in a single unit, change named first"
+S495,yes,content,positive,
+S497,yes,change,none,
+S498,no,performance,none,
+S501,no,other,none,"history_frame: outdated comments only imply a change, so not coded"
+S505,no,content,none,
+S510,no,content,none,
+S514,yes,content,none,
+S527,yes,change,none,
+S531,no,other,none,main_subject fallback: bare verdict only
+S532,yes,change,none,
+S535,no,developer,positive,
+S537,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S560,no,content,positive,
+S562,yes,content,none,
+S564,no,other,none,"main_subject tie between other and content, other named first in text"
+S565,yes,content,positive,"main_subject: opening recollection skipped as the writer's past, content leads change"
+S567,yes,content,positive,"main_subject tie between content, change, and developer, content first in text"
+S574,no,other,none,
+S577,yes,change,positive,"main_subject tie between change and developer, change first in text; agentless updates not counted for developer"
+S581,yes,content,none,
+S583,no,content,none,
+S587,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S609,yes,content,none,
+S612,no,content,none,
+S619,yes,content,positive,
+S629,yes,content,negative,main_subject boundary rule: disliked base-building mechanics called broken counted as content
+S636,yes,change,positive,"main_subject tie between change, developer, and other, change first in text; closing quip skipped as sign-off"
+S639,no,other,none,not readable
+S641,no,content,none,
+S646,yes,change,none,
+S647,no,content,none,
+S648,yes,change,positive,
+S649,no,content,none,"main_subject tie between content, other, and value in a single unit, content named first"
+S651,yes,change,none,"main_subject tie between change and content in a single unit, change named first"
+S656,no,content,none,
+S661,yes,change,positive,
+S662,yes,developer,positive,
+S666,yes,performance,negative,history_frame (b): a bug dated to 2018 counts as an early bug
+S675,yes,content,none,
+S680,yes,change,none,"main_subject tie between change and content in a single unit, change named first"
+S686,yes,change,none,
+S687,no,content,none,
+S694,yes,content,none,
+S695,yes,change,positive,
+S700,yes,developer,positive,
+S712,no,content,none,
+S714,no,performance,negative,"developer_eval: support response reported as unhelpful, read as unfavorable conduct"
+S717,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S722,yes,content,positive,
+S728,no,developer,positive,"history_frame: a fix is only implied, so not coded"
+S732,no,content,none,
+S733,no,content,none,
+S736,yes,change,none,"main_subject tie between change and content, change first in text"
+S740,yes,developer,positive,
+S746,no,content,none,
+S747,yes,change,none,
+S749,no,content,none,
+S750,yes,change,none,

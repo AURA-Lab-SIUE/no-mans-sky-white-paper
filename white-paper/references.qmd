@@ -1,0 +1,52 @@
+# References {.unnumbered}
+
+<!--
+WHAT GOES HERE (Abstract and references row, 15 points, shared with index.qmd)
+
+Paste your reference list here, one entry per paragraph, in alphabetical order.
+- At least fifteen sources, at least ten of them peer-reviewed articles reporting original
+  research.
+- One citation and reporting style, the one you named on the first page, used for every entry.
+- Claim-first citations in the text: the claim, then the source in parentheses.
+- Every source you cite is in this list, and every entry here is cited.
+-->
+
+Bhattacherjee, A. (2001). Understanding information systems continuance: An expectation-confirmation model. *MIS Quarterly, 25*(3), 351–370. https://doi.org/10.2307/3250921
+
+Bhattacherjee, A., & Premkumar, G. (2004). Understanding changes in belief and attitude toward information technology usage: A theoretical model and longitudinal test. *MIS Quarterly, 28*(2), 229–254. https://doi.org/10.2307/25148634
+
+Chang, I-C., Liu, C.-C., & Chen, K. (2014). The effects of hedonic/utilitarian expectations and social influence on continuance intention to play online games. *Internet Research, 24*(1), 21–45. https://doi.org/10.1108/IntR-02-2012-0025
+
+Chevalier, J. A., & Mayzlin, D. (2006). The effect of word of mouth on sales: Online book reviews. *Journal of Marketing Research, 43*(3), 345–354. https://doi.org/10.1509/jmkr.43.3.345
+
+Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement, 20*(1), 37–46. https://doi.org/10.1177/001316446002000104
+
+Eberhard, L., Kasper, P., Koncar, P., & Gütl, C. (2018). Investigating helpfulness of video game reviews on the Steam platform. In *2018 Fifth International Conference on Social Networks Analysis, Management and Security (SNAMS)* (pp. 43–50). IEEE. https://doi.org/10.1109/SNAMS.2018.8554542
+
+Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. *Proceedings of the National Academy of Sciences, 120*(30), Article e2305016120. https://doi.org/10.1073/pnas.2305016120
+
+Guzsvinecz, T., & Szűcs, J. (2023). Length and sentiment analysis of reviews about top-level video game genres on the Steam platform. *Computers in Human Behavior, 149*, Article 107955. https://doi.org/10.1016/j.chb.2023.107955
+
+Lin, D., Bezemer, C.-P., & Hassan, A. E. (2017). Studying the urgent updates of popular games on the Steam platform. *Empirical Software Engineering, 22*(4), 2095–2126. https://doi.org/10.1007/s10664-016-9480-2
+
+Lin, D., Bezemer, C.-P., Zou, Y., & Hassan, A. E. (2019). An empirical study of game reviews on the Steam platform. *Empirical Software Engineering, 24*(1), 170–207. https://doi.org/10.1007/s10664-018-9627-4
+
+Livingston, I. J., Nacke, L. E., & Mandryk, R. L. (2011). The impact of negative game reviews and user comments on player experience. In *Proceedings of the 2011 ACM SIGGRAPH Symposium on Video Games* (pp. 25–29). ACM. https://doi.org/10.1145/2018556.2018561
+
+Lombard, M., Snyder-Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. *Human Communication Research, 28*(4), 587–604. https://doi.org/10.1111/j.1468-2958.2002.tb00826.x
+
+Lu, C., Li, X., Nummenmaa, T., Zhang, Z., & Peltonen, J. (2020). Patches and player community perceptions: Analysis of No Man's Sky Steam reviews. In *Proceedings of DiGRA 2020*. Digital Games Research Association. https://doi.org/10.26503/dl.v2020i1.1303
+
+Nielsen, D. (2025). Virtual migrations and meta-innovations: Update struggle in No Man's Sky. *Games: Research and Practice, 3*(2), 1–15. https://doi.org/10.1145/3709605
+
+Oliver, R. L. (1980). A cognitive model of the antecedents and consequences of satisfaction decisions. *Journal of Marketing Research, 17*(4), 460–469. https://doi.org/10.1177/002224378001700405
+
+Rathje, S., Mirea, D.-M., Sucholutsky, I., Marjieh, R., Robertson, C. E., & Van Bavel, J. J. (2024). GPT is an effective tool for multilingual psychological text analysis. *Proceedings of the National Academy of Sciences, 121*(34), Article e2308950121. https://doi.org/10.1073/pnas.2308950121
+
+Reinhard, A. (2021). Archeology of abandoned human settlements in No Man's Sky: A new approach to recording and preserving user-generated content in digital games. *Games and Culture, 16*(7), 855–884. https://doi.org/10.1177/15554120211005236
+
+Törnberg, P. (2025). Large language models outperform expert coders and supervised classifiers at annotating political social media messages. *Social Science Computer Review, 43*(6), 1181–1195. https://doi.org/10.1177/08944393241286471
+
+Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? *Computational Linguistics, 50*(1), 237–291. https://doi.org/10.1162/coli_a_00502
+
+Zhu, F., & Zhang, X. (2010). Impact of online consumer reviews on sales: The moderating role of product and consumer characteristics. *Journal of Marketing, 74*(2), 133–148. https://doi.org/10.1509/jm.74.2.133

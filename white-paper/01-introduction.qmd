@@ -1,0 +1,52 @@
+# Introduction
+
+<!--
+WHAT GOES HERE (Introduction and framing row, 25 points)
+
+Paste and revise from your Research Proposal.
+
+- Your question, why it matters now, and the gap in what is known.
+- Your theoretical lens, and one rival lens that would predict something different.
+- Your research questions or hypotheses, each one traceable to the theory section.
+-->
+
+## The Question and the Gap
+
+<!-- Write or paste here: the question, why it matters now, and the gap, with sources cited. -->
+
+A game released on a storefront is no longer a finished object. Developers on Steam, the PC game store, patch and expand their games after release as a matter of routine. Among popular Steam games, those that update often release a higher share of same-day fixes than those that update on a traditional schedule (Lin et al., 2017). Players review those games the whole time. Steam asks every reviewer to recommend the game or not, and those verdicts matter to the people who make games: reviews affect what other buyers choose (Chevalier & Mayzlin, 2006), they influence sales more for some games than for others (Zhu & Zhang, 2010), and what players read about a game before they play can change how they rate their own play (Livingston et al., 2011).
+
+No Man's Sky is a well-documented case of a game trying to recover from its launch. Hello Games released it in August 2016 to strongly critical responses from players, much of it about features that had been promised and were missing (Lu et al., 2020). Of the reviews posted on Steam in its first month, 59.14 percent did not recommend it (Lu et al., 2020). The studio then rebuilt the game through years of free updates, made to deliver what its pre-release marketing had promised (Nielsen, 2025). The updates changed the game's worlds enough to leave player-built settlements abandoned (Reinhard, 2021). By October 2019, the share of the game's Steam reviews that recommended it had risen to 53.03 percent (Lu et al., 2020).
+
+That recovery raises a question for any studio that has to repair a launch in public. When players review a rebuilt game, years later, are they still judging it against the launch? If they are, the launch still affects the game's reputation long after the game itself has changed, and a studio's message about its comeback is still doing work. If they are not, the game is judged as it is now. The history then concerns only the people who lived through it. The difference also matters to platforms and to readers of store pages, who treat a run of recent reviews as a record of whether a recovery worked.
+
+The closest study of this game modeled the topics of more than 85,000 of its Steam reviews from launch to October 2019 and found that complaint topics faded as major updates arrived and that topics about the game's improvement grew (Lu et al., 2020). That study shows that reception changed with the updates. It does not ask whether a review that refers to the game's history judges the game more warmly or more harshly than one that does not, and its data end before the 2021 Frontiers update. This paper asks that question directly, with a codebook rather than a topic model, in the 15 days around three updates: NEXT in July 2018, Beyond in August 2019, and Frontiers in September 2021.
+
+## The Theoretical Lens
+
+<!-- Write or paste here: your lens, and what it leads you to expect. -->
+
+Expectation-confirmation theory holds that a customer's satisfaction depends on what they expected and on how far the product confirmed or disconfirmed that expectation (Oliver, 1980). A product that beats a low expectation satisfies, and one that falls short of a high expectation disappoints, even when the two products are the same. The model has been extended from one-time purchases to the continued use of digital products, where satisfaction with what users expected from earlier use drives whether they keep using it (Bhattacherjee, 2001). Expectations are also revised as users gain experience: in two longitudinal studies, disconfirmation and satisfaction explained how users' beliefs about a technology changed over time (Bhattacherjee & Premkumar, 2004). Research on online games points the same way, with players' hedonic and utilitarian expectations before play associated with whether they keep playing (Chang et al., 2014).
+
+For No Man's Sky, the launch set a reference point. A player who remembers the 2016 game, or who has read about it, brings a low expectation to the current version. A current version that delivers what was once missing then confirms far more than it was expected to. Two predictions follow. First, a review that invokes the launch or the game's history is written from that low reference point, so it should recommend the game more often than a review that does not. Second, the launch should matter less with each update, as fewer reviewers remember it and the game has more years of updates behind it, so the share of reviews that invoke the history should fall from NEXT to Frontiers.
+
+## A Rival Lens
+
+<!-- Write or paste here: one rival lens, and what it would predict instead. -->
+
+A rival account holds that players judge the game in front of them. In a study of reviews of 6,224 Steam games, reviews named concrete concerns about the game as played, the hours played before a review were a meaningful attribute of games, and negative reviews held more information about a game's problems (Lin et al., 2019). Reviews voted helpful on Steam differ from unhelpful ones in length and in the time their writers had spent playing (Eberhard et al., 2018), and negative reviews run longer than positive ones (Guzsvinecz & Szűcs, 2023). On this account, a verdict follows from the content, the performance, and the value of the current game. A reference to the launch is a passing remark. It should not predict whether the review recommends the game once the review's subject is known. The two lenses agree that reviews about problems will tend not to recommend the game; they part on whether history adds anything.
+
+## Research Questions and Hypotheses
+
+<!--
+Write or paste here: each research question or hypothesis on its own line, numbered
+(RQ1, H1, H2), each one following from the lens above.
+-->
+
+H1: The share of reviews that refer to the game's launch or its history declines across the three updates, from NEXT (2018) to Beyond (2019) to Frontiers (2021).
+
+H2: Reviews that refer to the game's launch or its history recommend the game at a higher rate than reviews that do not.
+
+RQ1: What do the reviews that do not recommend the game center on?
+
+H1 and H2 follow from expectation-confirmation theory; the rival lens predicts no difference for H2. RQ1 is a question, not a hypothesis, because the rival lens says what non-recommending reviews should center on (the current game's problems) and the expectation lens does not.

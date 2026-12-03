@@ -1,0 +1,328 @@
+# Results
+
+<!--
+WHAT GOES HERE (Results row, 40 points)
+
+Report what you found without saying what it means. The meaning goes in the Discussion.
+The rubric looks for:
+- descriptive statistics for every coded variable,
+- one inferential test per research question, each with its effect size, confidence interval,
+  and power statistics,
+- one robustness or alternative-specification check,
+- at least two figures and one table, each numbered, with a caption, with alt text for the
+  figures, and named in your text by number ("Figure 3.1 shows ...").
+
+HOW TO PASTE CODE
+1. Copy a chunk from your worksheet: from its first line, three backticks and {r}, down to its
+   closing three backticks.
+2. Paste it under the heading where its output belongs.
+3. To see the result, render the paper (README.md, Step 6).
+
+The setup chunk just below loads the packages for this whole file. Paste the line from your
+worksheet that reads your data file into it, under the library() lines. Your worksheet's
+line works here unchanged, because code in this paper runs from your workspace's top folder.
+-->
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(v2v)
+library(effectsize)
+library(pwr)
+
+reviews <- read_csv("data/mod05-E02-steam-reviews.csv")
+run_1 <- read_csv("data/derived/coding-run-1.csv")
+run_2 <- read_csv("data/derived/coding-run-2.csv")
+
+# The codes in a fixed order, so tables and figures read the same way every time.
+subject_order <- c("content", "performance", "value", "developer", "change", "other")
+developer_order <- c("positive", "negative", "mixed", "none")
+
+# Join each run's codes to the course file by row_id. read_csv reads voted_up as TRUE or FALSE.
+prepare <- function(codes) {
+  codes %>%
+    left_join(reviews, by = "row_id") %>%
+    mutate(verdict = if_else(voted_up, "Recommended", "Not recommended")) %>%
+    mutate(verdict = factor(verdict, levels = c("Recommended", "Not recommended"))) %>%
+    mutate(edited = updated_utc > created_utc) %>%
+    mutate(update = factor(update, levels = c("NEXT", "Beyond", "Frontiers"))) %>%
+    mutate(history_frame = factor(history_frame, levels = c("yes", "no"))) %>%
+    mutate(main_subject = factor(main_subject, levels = subject_order)) %>%
+    mutate(developer_eval = factor(developer_eval, levels = developer_order))
+}
+
+analysis <- prepare(run_1)
+analysis_run_2 <- prepare(run_2)
+
+# The pre-registered test choice: chi-square, unless an expected count is under 5; then
+# Fisher's exact test, with a p-value simulated from 10,000 draws for a table larger than 2 by 2.
+pick_test <- function(counts) {
+  expected_min <- min(suppressWarnings(chisq.test(counts))$expected)
+  if (expected_min >= 5) {
+    chisq.test(counts, correct = FALSE)
+  } else if (all(dim(counts) == 2)) {
+    fisher.test(counts)
+  } else {
+    set.seed(20261205)
+    fisher.test(counts, simulate.p.value = TRUE, B = 10000)
+  }
+}
+
+# The share of reviews with the history frame, per update, for H1 and its robustness checks.
+history_shares <- function(data) {
+  data %>%
+    group_by(update) %>%
+    summarize(yes = sum(history_frame == "yes"), n = n()) %>%
+    mutate(share = yes / n)
+}
+
+# A p-value written the APA way: no leading zero, and "< .001" for very small values.
+p_text <- function(p) {
+  if (p < .001) {
+    "< .001"
+  } else {
+    paste("=", sub("^0", "", sprintf("%.3f", p)))
+  }
+}
+
+# A statistic that cannot pass 1, such as phi or power, written without its leading zero.
+no_zero <- function(x, digits = 2) {
+  sub("^(-?)0", "\\1", sprintf(paste0("%.", digits, "f"), x))
+}
+
+# Power written the APA way: "> .99" when it rounds to 1.
+power_text <- function(power) {
+  if (power > .99) {
+    "> .99"
+  } else {
+    paste("=", no_zero(power))
+  }
+}
+
+# The count and percentage of the sample for one code, for a sentence: "103 (62 percent)".
+code_text <- function(data, variable, code) {
+  n <- sum(data[[variable]] == code)
+  paste0(n, " (", round(100 * n / nrow(data)), " percent)")
+}
+```
+
+## Descriptive Statistics
+
+<!--
+Write here: the counts or averages for every variable you coded, in sentences.
+
+THE TABLE. Paste the chunk that makes your table, then add two lines at the top of the chunk,
+right under its first line. Then type  %>%  at the end of its last line, and add one more line
+under it:  knitr::kable()  so it prints as a table. The two lines at the top, which you change
+to fit your table:
+#| label: tbl-counts
+#| tbl-cap: "How often each code appeared."
+The label must start with tbl- . In your text, write @tbl-counts and the rendered paper
+shows the table's number, such as "Table 3.1", as a link.
+-->
+
+The `r nrow(analysis)` sampled reviews were coded on three variables, and @tbl-counts gives every code by update. Most reviewers recommended the game, `r code_text(analysis, "verdict", "Recommended")`, against `r code_text(analysis, "verdict", "Not recommended")` who did not. A majority of reviews referred to the launch or the game's history, `r code_text(analysis, "history_frame", "yes")`. The most common main subject was content, `r code_text(analysis, "main_subject", "content")`, followed by change, `r code_text(analysis, "main_subject", "change")`. The developer was the main subject of `r code_text(analysis, "main_subject", "developer")`, performance of `r code_text(analysis, "main_subject", "performance")`, other subjects of `r code_text(analysis, "main_subject", "other")`, and value of `r code_text(analysis, "main_subject", "value")`. Most reviews made no judgment of the developer, `r code_text(analysis, "developer_eval", "none")`; `r code_text(analysis, "developer_eval", "positive")` judged the developer favorably, `r code_text(analysis, "developer_eval", "negative")` unfavorably, and `r code_text(analysis, "developer_eval", "mixed")` both ways.
+
+```{r}
+#| label: tbl-counts
+#| tbl-cap: "Every coded variable, by update: count of reviews and percentage of that update's reviews."
+analysis %>%
+  pivot_longer(c(history_frame, main_subject, developer_eval), names_to = "variable", values_to = "code") %>%
+  mutate(variable = factor(variable, levels = c("history_frame", "main_subject", "developer_eval"))) %>%
+  count(variable, code, update, .drop = FALSE) %>%
+  filter(!(variable == "history_frame" & !code %in% c("yes", "no"))) %>%
+  filter(!(variable == "main_subject" & !code %in% subject_order)) %>%
+  filter(!(variable == "developer_eval" & !code %in% developer_order)) %>%
+  group_by(variable, update) %>%
+  mutate(cell = paste0(n, " (", round(100 * n / sum(n)), "%)")) %>%
+  ungroup() %>%
+  select(variable, code, update, cell) %>%
+  pivot_wider(names_from = update, values_from = cell) %>%
+  rename(Variable = variable, Code = code) %>%
+  knitr::kable()
+```
+
+## Figures
+
+<!--
+Paste each figure's chunk here, one under the other. Add three lines at the top of each chunk,
+right under its first line, and change them to fit your figure:
+#| label: fig-codes
+#| fig-cap: "Share of posts carrying each code."
+#| fig-alt: "A bar chart. The tallest bar is ..., the shortest is ...."
+The label must start with fig- and each label must be different. In your text, write
+@fig-codes and the rendered paper shows the figure's number, such as "Figure 3.1", as a link.
+Then write one sentence under each figure that says what it shows.
+-->
+
+```{r}
+#| label: fig-history
+#| fig-cap: "Share of reviews that refer to the game's launch or its history, by update, with 95 percent confidence intervals."
+#| fig-alt: "A bar chart with one bar per update in release order. The NEXT bar is the tallest, at about 71 percent of its reviews referring to the launch or the game's history; the Beyond and Frontiers bars are both about 58 percent. The 95 percent confidence intervals of all three bars overlap."
+history_shares(analysis) %>%
+  mutate(se = sqrt(share * (1 - share) / n)) %>%
+  mutate(low = pmax(share - 1.96 * se, 0)) %>%
+  mutate(high = pmin(share + 1.96 * se, 1)) %>%
+  ggplot(aes(x = update, y = share)) +
+  geom_col(fill = "#2c5f8a") +
+  geom_errorbar(aes(ymin = low, ymax = high), width = 0.2) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  labs(x = "Update", y = "Reviews referring to the launch or its history") +
+  theme_minimal(base_size = 14)
+```
+
+@fig-history shows the share of reviews that refer to the launch or the game's history in each update: `r round(100 * history_shares(analysis)$share[1])` percent for NEXT, `r round(100 * history_shares(analysis)$share[2])` percent for Beyond, and `r round(100 * history_shares(analysis)$share[3])` percent for Frontiers, with confidence intervals that overlap.
+
+```{r}
+#| label: fig-verdict
+#| fig-cap: "Share of reviews that recommend the game, by whether the review refers to the launch or its history."
+#| fig-alt: "A bar chart with two bars. About 90 percent of the reviews that refer to the launch or the game's history recommend the game, against about 76 percent of the reviews that do not."
+analysis %>%
+  group_by(history_frame) %>%
+  summarize(share = mean(verdict == "Recommended")) %>%
+  mutate(history_frame = if_else(history_frame == "yes", "Refers to the history", "Does not")) %>%
+  ggplot(aes(x = history_frame, y = share)) +
+  geom_col(fill = "#2c5f8a") +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  labs(x = NULL, y = "Reviews recommending the game") +
+  theme_minimal(base_size = 14)
+```
+
+@fig-verdict shows that reviews referring to the history recommended the game more often than reviews that did not.
+
+```{r}
+#| label: fig-subject
+#| fig-cap: "Main subject of the review, by the reviewer's verdict, as a share of each verdict's reviews."
+#| fig-alt: "Two bar charts side by side. Among reviews that recommend the game, content is the tallest bar, at about 45 percent, followed by change at about 27 percent and the developer at about 15 percent. Among reviews that do not, performance, at about 48 percent, and content, at about 44 percent, are the tallest bars, and the change bar is empty."
+analysis %>%
+  count(verdict, main_subject, .drop = FALSE) %>%
+  group_by(verdict) %>%
+  mutate(share = n / sum(n)) %>%
+  ungroup() %>%
+  ggplot(aes(x = main_subject, y = share)) +
+  geom_col(fill = "#2c5f8a") +
+  facet_wrap(~verdict) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = "Main subject of the review", y = "Share of reviews") +
+  theme_minimal(base_size = 14) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+@fig-subject shows that content led among the reviews that recommend the game, while performance and content led among the reviews that do not, and that no review that does not recommend the game centered on change.
+
+## Tests of the Research Questions
+
+<!--
+Give each research question or hypothesis its own short heading here, such as  ### H1 .
+Under each one, paste the chunks that run its test, its effect size with the confidence
+interval, and its power. Then write the result as a sentence with its numbers. The model
+sentences are in the "Write it up" boxes of Chapter 13:
+https://aura-lab.siue.edu/v2v/chapters/chapter13.html
+-->
+
+```{r}
+#| label: h1
+#| include: false
+h1_shares <- history_shares(analysis)
+h1_trend <- prop.trend.test(h1_shares$yes, h1_shares$n)
+h1_counts <- table(analysis$update, analysis$history_frame)
+h1_v <- cramers_v(h1_counts, adjust = FALSE, alternative = "two.sided")
+h1_power <- pwr.chisq.test(w = h1_v$Cramers_v, N = sum(h1_counts), df = 1)
+```
+
+### H1
+
+H1 predicted that references to the launch or the game's history would decline from NEXT to Beyond to Frontiers. The share fell from `r round(100 * h1_shares$share[1])` percent for NEXT to `r round(100 * h1_shares$share[2])` percent for Beyond and `r round(100 * h1_shares$share[3])` percent for Frontiers, but the chi-square test for trend was not significant, $\chi^2$(1, *N* = `r sum(h1_shares$n)`) = `r sprintf("%.2f", h1_trend$statistic)`, *p* `r p_text(h1_trend$p.value)`. H1 is not supported. For the update by history frame table, Cramér's *V* = `r no_zero(h1_v$Cramers_v)`, 95% CI [`r no_zero(h1_v$CI_low)`, `r no_zero(h1_v$CI_high)`], and the achieved power for an effect of that size was `r no_zero(h1_power$power)`.
+
+```{r}
+#| label: h2
+#| include: false
+h2_counts <- table(analysis$history_frame, analysis$verdict)
+h2_test <- pick_test(h2_counts)
+h2_phi <- phi(h2_counts, adjust = FALSE, alternative = "two.sided")
+h2_or <- oddsratio(h2_counts)
+h2_power <- pwr.chisq.test(w = h2_phi$phi, N = sum(h2_counts), df = 1)
+h2_rates <- analysis %>%
+  group_by(history_frame) %>%
+  summarize(recommended = sum(verdict == "Recommended"), n = n()) %>%
+  mutate(share = recommended / n)
+```
+
+### H2
+
+H2 predicted that reviews referring to the history would recommend the game at a higher rate than reviews that do not. Of the `r h2_rates$n[1]` reviews with the history frame, `r h2_rates$recommended[1]` recommended the game (`r round(100 * h2_rates$share[1])` percent), against `r h2_rates$recommended[2]` of the `r h2_rates$n[2]` without it (`r round(100 * h2_rates$share[2])` percent). Every expected count was 5 or more, so the chi-square test was used, $\chi^2$(1, *N* = `r sum(h2_counts)`) = `r sprintf("%.2f", h2_test$statistic)`, *p* `r p_text(h2_test$p.value)`. H2 is supported. The effect size was $\phi$ = `r no_zero(h2_phi$phi)`, 95% CI [`r no_zero(h2_phi$CI_low)`, `r no_zero(h2_phi$CI_high)`]. The odds of recommending the game were `r sprintf("%.2f", h2_or$Odds_ratio)` times as high for reviews with the history frame, 95% CI [`r sprintf("%.2f", h2_or$CI_low)`, `r sprintf("%.2f", h2_or$CI_high)`], and the achieved power was `r no_zero(h2_power$power)`.
+
+```{r}
+#| label: rq1
+#| include: false
+rq1_counts <- table(droplevels(analysis$main_subject), analysis$verdict)
+rq1_test <- pick_test(rq1_counts)
+rq1_v <- cramers_v(rq1_counts, adjust = FALSE, alternative = "two.sided")
+rq1_df <- (nrow(rq1_counts) - 1) * (ncol(rq1_counts) - 1)
+rq1_power <- pwr.chisq.test(w = rq1_v$Cramers_v, N = sum(rq1_counts), df = rq1_df)
+not_recommended <- analysis %>%
+  filter(verdict == "Not recommended")
+```
+
+### RQ1
+
+RQ1 asked what the reviews that do not recommend the game center on. Some expected counts in the main subject by verdict table were under 5, so Fisher's exact test was used, with a *p*-value simulated from 10,000 draws, *p* `r p_text(rq1_test$p.value)`. Cramér's *V* = `r no_zero(rq1_v$Cramers_v)`, 95% CI [`r no_zero(rq1_v$CI_low)`, `r no_zero(rq1_v$CI_high)`], and the achieved power with `r rq1_df` degrees of freedom was `r power_text(rq1_power$power)`. Of the `r nrow(not_recommended)` reviews that do not recommend the game, `r sum(not_recommended$main_subject == "performance")` centered on performance and `r sum(not_recommended$main_subject == "content")` on content. None centered on change, the main subject of `r sum(analysis$main_subject == "change" & analysis$verdict == "Recommended")` reviews that recommend it.
+
+The themes below were drawn from a reading of all `r nrow(not_recommended)` of those reviews by an AI model, Claude Opus 5.5; they are not coded variables. Each example is paraphrased and cited by `row_id`.
+
+**Bugs that block or erase progress.** The largest group described bugs that stopped the writer from going on or took away what they had built: quests that broke and could be repaired only by deleting the save and starting over (S198, S714), bases and inventories lost after patches (S438), and ships and money that vanished during a multiplayer session (S440). Others listed so many bugs that, for them, the bugs outweighed the content the updates had brought (S079, S666).
+
+**An update that broke what worked.** Several reviews of Beyond blamed that update for undoing something the writer had enjoyed: frame rates fell and the flight controls changed (S312), key remapping was lost or done badly (S367, S379), and a new power and wiring system turned base building into a chore (S367, S368). One writer's graphics card could no longer run the game after the update changed the graphics system it ran on (S476).
+
+**Virtual reality and hardware.** Several reviews in the Beyond window tie virtual reality play to that update (S384, S400), and writers who bought the game to play in virtual reality reported crashes, controls that did not work, and menus carried over from the flat-screen version without change (S374, S384, S468, S498).
+
+**A core that did not change.** A last group granted that the updates had added content but held that the underlying game stayed the same: long grinds toward repetitive goals (S400, S445), multiplayer in which players work beside each other rather than together (S581), and problems with base building that were never fixed (S629).
+
+## Robustness Check
+
+<!--
+Paste the chunk for your one robustness or alternative-specification check (the same test
+run another reasonable way), and write a sentence saying whether the result held.
+-->
+
+```{r}
+#| label: robustness
+#| include: false
+unedited <- analysis %>%
+  filter(!edited)
+rob_unedited_shares <- history_shares(unedited)
+rob_unedited_h1 <- prop.trend.test(rob_unedited_shares$yes, rob_unedited_shares$n)
+rob_unedited_h2 <- pick_test(table(unedited$history_frame, unedited$verdict))
+
+rob_run_2_shares <- history_shares(analysis_run_2)
+rob_run_2_h1 <- prop.trend.test(rob_run_2_shares$yes, rob_run_2_shares$n)
+rob_run_2_h2 <- pick_test(table(analysis_run_2$history_frame, analysis_run_2$verdict))
+rob_run_2_rq1 <- pick_test(table(droplevels(analysis_run_2$main_subject), analysis_run_2$verdict))
+rob_run_2_rq1_v <- cramers_v(table(droplevels(analysis_run_2$main_subject), analysis_run_2$verdict), adjust = FALSE, alternative = "two.sided")
+```
+
+The tests were run again in two other ways. Without the `r nrow(analysis) - nrow(unedited)` reviews edited after posting, the history share was `r round(100 * rob_unedited_shares$share[1])` percent for NEXT, `r round(100 * rob_unedited_shares$share[2])` percent for Beyond, and `r round(100 * rob_unedited_shares$share[3])` percent for Frontiers, and the trend was again not significant, *p* `r p_text(rob_unedited_h1$p.value)`, while the H2 difference held, $\chi^2$(1, *N* = `r nrow(unedited)`) = `r sprintf("%.2f", rob_unedited_h2$statistic)`, *p* `r p_text(rob_unedited_h2$p.value)`. With run 2's codes, the H1 trend was again not significant, *p* `r p_text(rob_run_2_h1$p.value)`; the H2 difference held, $\chi^2$(1, *N* = `r nrow(analysis_run_2)`) = `r sprintf("%.2f", rob_run_2_h2$statistic)`, *p* `r p_text(rob_run_2_h2$p.value)`; and the RQ1 association held, *p* `r p_text(rob_run_2_rq1$p.value)`, Cramér's *V* = `r no_zero(rob_run_2_rq1_v$Cramers_v)`. Each test reached the same conclusion in both checks as in the main analysis.
+
+### An Exploratory Check
+
+```{r}
+#| label: exploratory
+#| include: false
+change_history <- sum(analysis$main_subject == "change" & analysis$history_frame == "yes")
+change_total <- sum(analysis$main_subject == "change")
+
+not_change <- analysis %>%
+  filter(main_subject != "change")
+
+exp_counts <- table(not_change$history_frame, not_change$verdict)
+exp_test <- pick_test(exp_counts)
+exp_phi <- phi(exp_counts, adjust = FALSE, alternative = "two.sided")
+
+exp_rates <- not_change %>%
+  group_by(history_frame) %>%
+  summarize(recommended = sum(verdict == "Recommended"), n = n()) %>%
+  mutate(share = recommended / n)
+```
+
+This check was not registered; it was chosen after the results above were seen, and it is reported as exploratory. The rival lens holds that history adds nothing once a review's subject is known, and one subject overlaps the history frame almost completely: `r change_history` of the `r change_total` reviews centered on change also had the history frame, and all `r change_total` recommended the game. Run without those `r change_total` reviews, the H2 difference was smaller, `r round(100 * exp_rates$share[1])` percent of reviews with the history frame recommending the game against `r round(100 * exp_rates$share[2])` percent without it, and it was not significant, $\chi^2$(1, *N* = `r sum(exp_counts)`) = `r sprintf("%.2f", exp_test$statistic)`, *p* `r p_text(exp_test$p.value)`, $\phi$ = `r no_zero(exp_phi$phi)`, 95% CI [`r no_zero(exp_phi$CI_low)`, `r no_zero(exp_phi$CI_high)`].

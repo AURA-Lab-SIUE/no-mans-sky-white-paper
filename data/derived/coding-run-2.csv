@@ -1,0 +1,166 @@
+row_id,history_frame,main_subject,developer_eval,fit_note
+S002,no,content,none,
+S007,no,content,none,
+S013,no,content,none,"main_subject tie between content and other, content first in text"
+S020,yes,change,positive,
+S035,yes,change,positive,
+S038,yes,developer,negative,developer_eval closing statement resolves favorable and unfavorable present judgments to unfavorable
+S041,yes,change,none,
+S042,yes,change,positive,developer_eval closing statement of forgiveness for a past absence read as favorable
+S047,yes,change,none,"main_subject tie between change and value, change first in text"
+S049,yes,developer,positive,"developer_eval present-conduct rule, past deception outweighed by favorable present conduct"
+S056,yes,change,none,
+S069,yes,content,positive,"developer_eval present-conduct rule, past failure at launch and favorable present conduct"
+S070,no,content,none,
+S079,yes,performance,negative,"developer_eval present-conduct rule, past favorable and present unfavorable"
+S082,yes,developer,positive,"main_subject boundary rule, praise of the developer for reviving the game counts for developer and change"
+S089,yes,content,positive,"main_subject tie among content, change, and developer, content first in text"
+S091,yes,developer,positive,
+S093,yes,change,none,"main_subject tie between change and content, change first in text"
+S097,no,other,none,not readable
+S098,yes,change,positive,"main_subject boundary rule, praise of the developer for changing the game counts for developer and change"
+S099,no,content,none,
+S104,no,content,none,
+S112,yes,change,positive,
+S113,no,content,none,
+S115,yes,change,none,
+S117,yes,content,positive,"main_subject tie between content and developer, content first in text"
+S120,no,value,none,"main_subject tie between value and content, value first in text"
+S125,no,content,positive,
+S126,no,performance,none,
+S127,yes,change,none,"main_subject tie between change and content, change first in text"
+S129,no,developer,positive,developer_eval closing statement resolves favorable and unfavorable present judgments to favorable
+S131,yes,developer,positive,
+S138,no,content,none,
+S140,yes,change,positive,"main_subject tie among change, developer, and content, change first in text"
+S142,yes,performance,positive,"developer_eval present-conduct rule, past failure to deliver and favorable present conduct"
+S144,no,content,none,"history_frame no, the only comparison is with the version before the current update"
+S155,yes,value,none,
+S161,yes,change,positive,
+S162,no,content,none,
+S174,yes,developer,positive,"main_subject tie among developer, change, and content, developer first in text"
+S175,yes,change,positive,
+S178,yes,change,negative,
+S187,yes,developer,positive,"main_subject tie among developer, change, and content, developer first in text; developer_eval present-conduct rule, past unfavorable and present favorable"
+S189,yes,content,negative,"main_subject boundary rule, disliked controls and interface design counted as content"
+S198,no,performance,negative,
+S202,yes,content,none,developer_eval conditional encouragement to the developer not counted as a judgment
+S209,yes,content,none,
+S211,yes,change,none,
+S216,yes,change,none,"main_subject tie between change and content, change first in text"
+S221,no,content,positive,
+S226,yes,change,positive,"main_subject tie between change and content, change first in text; developer_eval present-conduct rule, past release choice criticized and present conduct favorable"
+S229,yes,change,positive,"main_subject tie among change, developer, and content, change first in text"
+S230,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S235,yes,value,none,"main_subject tie between value and change within one unit, value named first"
+S238,yes,content,positive,
+S273,no,content,none,"main_subject tie between content and performance, content first in text"
+S275,no,content,none,
+S299,yes,change,positive,"main_subject boundary rule, praise of the developer for fixing the game counts for developer and change"
+S312,no,change,none,"main_subject tie between change and content, change first in text; history_frame no, comparison only with the version before the current update"
+S320,no,content,none,
+S330,no,performance,none,
+S332,yes,developer,positive,
+S334,yes,value,none,
+S337,yes,change,positive,"main_subject tie between change and content, change first in text"
+S356,yes,change,positive,"main_subject tie among change, developer, and content, change first in text"
+S367,no,change,none,"history_frame no, comparison only with the version before the current update"
+S368,no,content,none,"history_frame no, comparison only with the version before the current update"
+S371,yes,change,positive,"main_subject tie among change, developer, and content, change first in text"
+S374,no,performance,none,
+S379,yes,content,negative,history_frame yes under the rule for a problem dated to an earlier time
+S380,no,performance,positive,"history_frame no, the improvement is read as relative to the version before the current update"
+S382,yes,change,none,"developer_eval none, broken promises are stated without naming the developer"
+S384,no,content,negative,"main_subject boundary rule, interface and control design counted as content"
+S391,yes,change,none,
+S393,yes,content,positive,"main_subject tie between content and developer, content first in text"
+S399,yes,content,positive,
+S400,yes,content,none,
+S401,yes,change,none,
+S403,no,performance,none,
+S409,no,performance,none,
+S410,yes,content,mixed,no rule: the developer is condemned for the past and granted only a partial pardon for the present
+S415,yes,content,positive,"developer_eval present-conduct rule, past disappointment in the company and favorable present conduct"
+S417,yes,performance,none,"history_frame yes, bugs dated to several patches earlier read as an earlier state of the game"
+S418,yes,developer,positive,
+S421,no,developer,positive,
+S422,yes,developer,positive,
+S426,no,performance,none,developer_eval demand and hope for a fix not counted as a judgment
+S430,yes,change,none,
+S431,yes,content,positive,"developer_eval present-conduct rule, past lies and favorable present conduct"
+S438,no,performance,none,
+S439,no,content,none,
+S440,no,developer,negative,developer_eval closing statement resolves an early favorable remark to unfavorable
+S442,yes,developer,positive,
+S444,yes,content,none,
+S445,no,content,positive,"developer_eval counterfactual criticism treated as conditional, leaving only favorable judgments"
+S451,yes,content,positive,
+S455,yes,performance,none,"main_subject tie among performance, value, and content, performance first in text; history_frame yes, the price is dated as unchanged since years earlier"
+S456,yes,content,positive,
+S460,no,content,none,"developer_eval disapproval of a feature the developer added treated as a judgment of the game, not the developer"
+S461,no,content,none,"main_subject tie between content and performance, content first in text"
+S462,no,change,none,
+S463,yes,content,positive,
+S468,no,performance,none,"main_subject tie between performance and value, performance named first"
+S471,yes,content,positive,
+S476,no,performance,none,
+S484,no,performance,positive,
+S492,yes,change,none,"main_subject tie between change and performance within one unit, change named first"
+S495,yes,content,positive,
+S497,yes,change,none,
+S498,no,performance,none,
+S501,no,other,none,
+S505,no,content,none,
+S510,no,content,none,
+S514,no,content,none,"history_frame no, the release dates only the writer's choice not to buy"
+S527,yes,change,none,
+S531,no,other,none,"fallback codes, the only unit is a verdict with no aspect named"
+S532,yes,change,none,
+S535,no,developer,positive,
+S537,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S560,no,content,positive,
+S562,yes,content,none,
+S564,no,content,none,
+S565,yes,content,positive,
+S567,yes,content,none,"main_subject tie between content and change, content first in text"
+S574,no,other,none,
+S577,yes,developer,positive,
+S581,yes,content,none,"history_frame yes under the direction rule, the game is said to be unchanged after five years"
+S583,no,other,none,"main_subject tie between other and content, other first in text"
+S587,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S609,yes,content,none,
+S612,no,content,none,
+S619,yes,content,positive,
+S629,yes,content,negative,
+S636,yes,change,positive,"main_subject tie among change, developer, and other, change first in text"
+S639,no,other,none,not readable
+S641,no,content,none,
+S646,yes,change,none,
+S647,no,content,none,
+S648,yes,change,positive,
+S649,yes,content,none,"main_subject one unit naming several subjects, content named first; history_frame yes on a stated past of problems"
+S651,yes,content,none,"main_subject one unit, content named as the aspect after a comparison with a dated promise"
+S656,no,content,none,
+S661,yes,change,positive,
+S662,yes,developer,positive,
+S666,yes,performance,negative,developer_eval advice addressed to the developer to fix bugs before adding updates read as blame
+S675,yes,content,none,
+S680,yes,change,none,"main_subject tie between change and content within one unit, change named first"
+S686,no,developer,none,"history_frame no, an ongoing drive to improve is not stated as an earlier state or completed change"
+S687,no,content,none,
+S694,yes,content,none,
+S695,yes,change,positive,
+S700,yes,developer,positive,
+S712,no,content,none,
+S714,no,performance,none,
+S717,yes,change,positive,"main_subject tie between change and developer, change first in text"
+S722,yes,content,positive,"developer_eval present-conduct rule, a past mistake and favorable present conduct"
+S728,no,developer,positive,
+S732,no,content,none,
+S733,no,content,none,
+S736,yes,content,none,
+S740,yes,developer,positive,"main_subject tie between developer and change, developer first in text"
+S746,no,content,none,
+S747,yes,change,none,
+S749,no,content,none,
+S750,yes,change,none,

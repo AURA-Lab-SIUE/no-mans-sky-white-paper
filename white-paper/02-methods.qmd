@@ -1,0 +1,181 @@
+# Methods
+
+<!--
+WHAT GOES HERE (Methods row, 55 points, the largest row)
+
+Another researcher should be able to repeat your study from this section alone. Write it as
+what you DID. Paste and revise from your Research Proposal, Extended Codebook and Reliability
+Protocol, and Sampling Plan and Pilot.
+
+Methods cannot reach full credit without all three transparency markers: Data Provenance,
+Reliability, and Pre-registration and Departures. Each has its own heading below.
+-->
+
+```{r}
+#| label: setup-methods
+#| include: false
+library(tidyverse)
+library(v2v)
+
+reviews <- read_csv("data/mod05-E02-steam-reviews.csv")
+
+# The frame: reviews of 20 words or more.
+frame <- reviews %>%
+  filter(word_count >= 20)
+
+frame_counts <- frame %>%
+  count(update)
+
+# The two coding runs: one row per review, row_id and codes, no review text.
+run_1 <- read_csv("data/derived/coding-run-1.csv")
+run_2 <- read_csv("data/derived/coding-run-2.csv")
+
+sample_reviews <- run_1 %>%
+  left_join(reviews, by = "row_id")
+
+agreement <- run_1 %>%
+  inner_join(run_2, by = "row_id", suffix = c("_1", "_2"))
+
+kappa_history <- reliability(agreement$history_frame_1, agreement$history_frame_2)
+kappa_subject <- reliability(agreement$main_subject_1, agreement$main_subject_2)
+kappa_developer <- reliability(agreement$developer_eval_1, agreement$developer_eval_2)
+
+edited_in_sample <- sample_reviews %>%
+  filter(updated_utc > created_utc) %>%
+  nrow()
+
+fit_notes <- run_1 %>%
+  filter(!is.na(fit_note)) %>%
+  nrow()
+
+# The kinds of fit notes: a tie between subjects, the developer's present conduct or closing
+# statement, and a review in another language.
+notes_tie <- run_1 %>%
+  filter(str_detect(fit_note, "main_subject (three-way )?tie")) %>%
+  nrow()
+
+notes_tie_change <- run_1 %>%
+  filter(str_detect(fit_note, "main_subject (three-way )?tie")) %>%
+  filter(str_detect(fit_note, "change")) %>%
+  filter(str_detect(fit_note, "content|developer")) %>%
+  nrow()
+
+notes_developer <- run_1 %>%
+  filter(str_detect(fit_note, "present-conduct|closing statement")) %>%
+  nrow()
+
+notes_unreadable <- run_1 %>%
+  filter(fit_note == "not readable") %>%
+  pull(row_id)
+
+# The reviews the two runs coded differently, for each variable, listed by row_id.
+differ_history <- agreement %>%
+  filter(history_frame_1 != history_frame_2) %>%
+  pull(row_id)
+
+differ_subject <- agreement %>%
+  filter(main_subject_1 != main_subject_2) %>%
+  pull(row_id)
+
+differ_developer <- agreement %>%
+  filter(developer_eval_1 != developer_eval_2) %>%
+  pull(row_id)
+
+differ_any <- union(union(differ_history, differ_subject), differ_developer)
+
+# How many main_subject disagreements had change as one of the two codes.
+differ_change <- agreement %>%
+  filter(main_subject_1 != main_subject_2) %>%
+  filter(main_subject_1 == "change" | main_subject_2 == "change") %>%
+  nrow()
+```
+
+## Unit of Analysis
+
+<!-- Write or paste here: what one case is in your study. -->
+
+One case is one English-language Steam review of No Man's Sky: the full text the reviewer posted, including any earlier version of the review that the writer kept in the post. Each review also has the verdict its writer gave it, recommended or not recommended, which Steam requires of every review.
+
+## Population, Frame, and Sample
+
+<!--
+Write or paste here: the population, the sampling frame, the sampling method, and the corpus
+size with the reason it is large enough.
+-->
+
+The population is every English-language Steam review of No Man's Sky posted in the 15 days around three free updates, from seven days before release day to seven days after it: NEXT (released July 24, 2018), Beyond (August 14, 2019), and Frontiers (September 1, 2021). Windows of equal length around each release make the three updates comparable, and each window holds the reviews written while the update was news.
+
+The study draws on a course dataset of `r nrow(reviews)` of those reviews, 250 per update, drawn at random with a fixed seed from all 11,551 English reviews posted in the three windows (5,664 for NEXT, 2,366 for Beyond, and 3,521 for Frontiers). The sampling frame is the `r nrow(frame)` reviews of 20 words or more (NEXT `r frame_counts$n[frame_counts$update == "NEXT"]`, Beyond `r frame_counts$n[frame_counts$update == "Beyond"]`, and Frontiers `r frame_counts$n[frame_counts$update == "Frontiers"]`). Shorter reviews were left out because a sentence or a score carries too little text to code for its subject.
+
+From the frame, 30 reviews (10 per update) were set aside as a pilot for building the codebook. The sample is `r nrow(run_1)` reviews, 55 per update, drawn at random from the rest of the frame by the script `draw-sample.R` with the seed 20261205, so the same reviews are drawn every time. Stratifying by update gives each window the same weight in H1. The size was set by power: to detect an effect of w = .25 at an alpha of .05 with 80 percent power, a chi-square test with 2 degrees of freedom needs 155 cases and a test with 1 degree of freedom needs 126. The RQ1 test, with 5 degrees of freedom, has 69 percent power at this size, and that limit is reported with its result.
+
+## Data Provenance
+
+<!--
+Transparency marker 1. Write or paste here: the source of the material, the date range it
+covers, what you excluded, and why.
+-->
+
+The reviews were collected through Valve's public Steam review service on October 8, 2026: every English review of No Man's Sky posted in each window. The 750-review course dataset was drawn from that collection and documented in a data dictionary that lists every field. No review was chosen or removed by hand. Steam account identifiers were never collected.
+
+Three features of the source shape what the data can show. First, only players who chose to write a review are here, and only reviews written in English, so the sample speaks for reviewers and not for all players. Second, Steam keeps the current text of a review, not the text as first posted. Of the 165 sampled reviews, `r edited_in_sample` were edited after posting, some of them years later, so a review filed under one update can mention a later one; the robustness check in the Results removes them. Third, no review in the dataset received a reply from the developer, so no review is answering the studio.
+
+The reviews are public posts by real people, and the dataset is licensed for coursework. This paper's repository therefore holds no review text and no Steam identifiers: it holds the codebook, the code, the pre-registration, and the codes for each review keyed by `row_id`. Every example in this paper is paraphrased and cited by `row_id`. A reader who wants to repeat the study can collect the reviews again from Steam's public review service for the same three windows and run the same scripts.
+
+## The Codebook
+
+<!--
+Write or paste here: how the codebook was built, and each variable in a sentence or two.
+The full codebook is in appendix-codebook.qmd: "The full codebook is in Appendix A."
+-->
+
+The codebook was written by an AI model, Claude Fable, from the 30 pilot reviews, then fixed before any sampled review was coded. It codes three variables from the review text alone, without the writer's play time, the writer's verdict, or the coder's own knowledge of the game.
+
+- `history_frame` (yes, no) records whether the review refers to the game's launch or its first year, describes the game as it was at an earlier time, says it has improved or been fixed, or treats the updates as a series that changed the game over years. A review that compares the game only with the version just before the current update is coded no.
+- `main_subject` (content, performance, value, developer, change, other) records the subject that takes up the largest share of the review, found by splitting the review into sentences, giving each sentence the subjects it names, and taking the subject with the most sentences. Content is what the game contains and how it plays; performance is whether it runs; value is money; developer is Hello Games as people or a company; change is how the game differs from an earlier time.
+- `developer_eval` (positive, negative, mixed, none) records the review's judgment of the developer. The developer has to be named, or referred to as "they" or "you" where the context makes the makers the referent; when a review judges the developer's past and present conduct differently, the present counts.
+
+The pilot changed the draft in four ways. The code change was added to `main_subject`, because six pilot reviews spent most of their text on how the game differed from an earlier time. "Most of the text" became a counting procedure with a tie-break, because four pilot reviews had two subjects within one sentence of each other. The reach of `history_frame` was narrowed to the launch or a run of updates over years, so that a comparison with last month's version does not count. And `developer_eval` dropped a neutral code in favor of mixed, with a rule that an agentless sentence ("bugs have been fixed") does not count as a judgment of the developer. Each change is recorded with the pilot reviews behind it in the codebook's development notes. The full codebook, with its decision rules and paraphrased examples, is in Appendix A.
+
+A fourth field, `fit_note`, was filled only when a tie-break, a boundary rule, or a fallback decided a code, or when no rule covered the case. Run 1 wrote a note for `r fit_notes` of the `r nrow(run_1)` reviews.
+
+
+## Cases That Did Not Fit
+
+Run 1's notes show where the codebook had to work hardest. Most of them, `r notes_tie` of `r fit_notes`, record a tie in `main_subject`, two or more subjects with the same number of sentences, settled by the tie-break rule that the subject named first wins. Most ties, `r notes_tie_change` of `r notes_tie`, set change against content or against the developer: a review that praises an update can describe what the game now contains and credit the studio in the same sentences. Another `r notes_developer` notes record the rule for a developer judged differently then and now: a review that blamed the studio for the launch and praised its later work was coded positive, because the present judgment counts (`row_id` S049, S069). The `history_frame` notes mark its boundary. A bug the writer dated to 2018 counted as part of the game's history (S666), while an improvement credited only to the update just released did not (S144).
+
+Three reviews fit no rule. One closed with a general remark, that no product is perfect at release and each takes time to become good, while thanking the studio for not giving up (S125); run 1 read it as a reference to the game's history. One compared the game to a character whom everyone suddenly sees differently although she had not changed (S275), naming no earlier state of the game, and was coded no. One reported that others call the game a comeback while the writer held that it had not changed (S384); run 1 coded it yes. Two of these three are among the reviews the runs coded differently. Finally, two reviews (`r paste(notes_unreadable, collapse = " and ")`) are marked English by Steam but are written in other languages, Sundanese and French. Both runs gave them the codebook's fallback codes, and they stay in the sample, because the frame was defined by Steam's language field.
+
+## Preparing the Data
+
+<!-- Write or paste here: the wrangling steps in plain words. -->
+
+The coding runs returned one file each, with one row per review: the `row_id`, the three codes, and the `fit_note`. Each file was joined to the course dataset by `row_id`, which added the update, the reviewer's verdict, and the dates the review was posted and last edited. The verdict was relabeled "Recommended" or "Not recommended" from Steam's true-or-false field. A review was marked as edited when its last-edit date was later than its posting date. The updates were put in release order (NEXT, Beyond, Frontiers) so that tables, figures, and the trend test follow time. No review was dropped at this step.
+
+## Reliability
+
+<!--
+Transparency marker 2. Write or paste here, from your pilot re-code (there is no second
+re-code): the statistic, its value, the procedure, the threshold you set, and one sentence
+naming the single-coder limitation as such.
+-->
+
+No person coded the sample. Two AI coding runs did, as a proof of concept, on December 3, 2026: run 1 used Claude Fable 5.1 and run 2 used Claude Opus 5.5, both made by Anthropic. Each run was a separate session that received only the codebook's coding instructions, without its development notes, and a coding sheet holding the `row_id` and text of the `r nrow(run_1)` sampled reviews. Neither run saw the hypotheses, the pre-registration, the update a review belonged to, the reviewer's verdict, or the other run's codes, and a check of each session's record of the files it opened confirmed that it read only those two. Run 1's codes are the data analyzed here; run 2's are the check. AI models have beaten crowd workers at several text-annotation tasks (Gilardi et al., 2023), beaten expert coders at identifying a politician's party from a single post (Törnberg, 2025), and agreed with human ratings of sentiment and emotion far better than dictionary methods (Rathje et al., 2024). They have not beaten the best trained models on every task, and on some they reach only fair agreement with people (Ziems et al., 2024), which is why this study treats them as a proof of concept.
+
+Agreement between the runs was measured with Cohen's kappa (Cohen, 1960), which corrects the share of matching codes for the matches expected by chance, and it is reported for each variable rather than as one average (Lombard et al., 2002). The threshold was set before coding: .80 or above is reliable, .67 to .79 is tentative, and below .67 a variable's tests are reported as exploratory. For `history_frame`, kappa was `r sub("^0", "", sprintf("%.2f", kappa_history$statistic))` (percent agreement `r round(100 * kappa_history$agreement)`); for `main_subject`, `r sub("^0", "", sprintf("%.2f", kappa_subject$statistic))` (`r round(100 * kappa_subject$agreement)` percent); and for `developer_eval`, `r sub("^0", "", sprintf("%.2f", kappa_developer$statistic))` (`r round(100 * kappa_developer$agreement)` percent). All three variables met the .80 threshold.
+
+The runs coded `r length(differ_any)` of the `r nrow(run_1)` reviews differently on at least one variable. They differed on `history_frame` for `r paste(differ_history, collapse = ", ")`; on `main_subject` for `r paste(differ_subject, collapse = ", ")`; and on `developer_eval` for `r paste(differ_developer, collapse = ", ")`. In `r differ_change` of the `r length(differ_subject)` `main_subject` disagreements, one of the two codes was change, the code most often involved in the ties described above. The Results repeat every test with run 2's codes.
+
+These numbers show that the codebook can be applied the same way twice; they do not show that a person would code the reviews the same way. Agreement between two AI runs is not agreement between two people, and models built by one company may share blind spots that two human coders would not. A human coding pass, as a third coder, is planned to show where the AI codes and human judgment differ.
+
+## Pre-registration and Departures
+
+<!--
+Transparency marker 3. Write or paste here: the dated pre-registration file in your project
+repository, cited by its path and its commit, and every place your study departed from it,
+each with its reason.
+-->
+
+The plan for this study was registered before any sampled review was coded, in `03_Project/01_Prospectus/2026-12-02-pre-registration.md`, committed to the project repository as commit `56ce531` on December 3, 2026, together with the codebook and the sampling script. The registration names the hypotheses, the frame, the sample, the variables, the coding procedure, the reliability threshold, and every test.
+
+The sample, the codebook, both coding runs, and every registered test followed the plan. One analysis was added after the results were seen: the exploratory check at the end of the Results, which runs H2 again without the reviews centered on change. It is labeled exploratory where it appears, and it replaces no registered test.

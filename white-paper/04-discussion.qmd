@@ -1,0 +1,58 @@
+# Discussion
+
+<!--
+WHAT GOES HERE (Discussion row, 40 points)
+
+Now say what the results mean. The rubric looks for each heading below.
+-->
+
+This study asked what players credit when they recommend a game that was rebuilt after a broken launch. Most of the reviews sampled from three updates of No Man's Sky recommended the game, and most referred to its launch or its history. Reviews that did so recommended the game more often, but much of that difference came from reviews whose main subject was the change itself.
+
+## The Findings and the Theory
+
+<!--
+Write here: what the findings mean within the theoretical literature. Which lens, yours or the
+rival, do they fit better, and where?
+-->
+
+H2 fits expectation-confirmation theory. Reviews that referred to the launch or the game's history recommended it more often, 90 percent against 76 percent, as a judgment made against the low reference point of 2016 would predict (Oliver, 1980). The rival lens, which holds that a verdict follows from the game as played, predicted no such difference. The exploratory check complicates that reading. Nearly every review centered on change also had the history frame, and every one of them recommended the game. Without them, the difference was smaller and not significant. In these reviews, comparing the game with its past and praising how it changed appear to be close to the same act. The theory reads that act as confirmation measured against an old expectation; the rival lens reads it as a description of the present game that happens to mention how it got there. These data cannot separate the two readings, because the history frame and the change code measure much the same thing.
+
+H1 did not fit. The launch was expected to fade as a reference point with each update, but a majority of reviews referred to the history in all three windows: 71 percent for NEXT, and 58 percent for both Beyond and Frontiers, five years after release. The decline from NEXT was not significant. The share did not fall at all from Beyond to Frontiers. The prediction rested on memory: fewer reviewers would remember 2016 as time passed. The theory's core does not require that. The data fit a reference point that persists. A history of improvement can be retold by players who never saw the launch. This pattern agrees with Lu et al. (2020), who found that topics praising improvement grew in No Man's Sky reviews across the updates of its first three years, while complaint topics declined.
+
+RQ1 fits both lenses, as the Introduction expected. The reviews that did not recommend the game centered on performance and on content: bugs that blocked or erased progress, hardware and virtual reality that did not work, and a core loop that the updates had not changed. None centered on change. One theme bears on the theory, however. Several reviews of Beyond blamed that update for breaking something the writer had enjoyed, from key remapping to base building. For a player who liked the game before Beyond, the previous version set the expectation. The update disconfirmed it. Expectation-confirmation theory may therefore apply update by update, with each version of a live game resetting the reference point, and not only to the launch.
+
+## Significance and Size
+
+<!--
+Write here: whether each result was statistically significant, and, separately, how big the
+effect is in practice. Describe each effect size accurately: a small effect is small, even
+when p is below .05.
+-->
+
+H1's trend was not significant. Its effect was small: Cramér's *V* was .12, with an interval from .00 to .26. With power of .36 for an effect that size, the study could easily have missed a modest decline, so the result means only that no decline was found, not that none exists.
+
+H2's difference was significant, *p* = .012, and its size is better read in counts than in the index. Because most reviews recommended the game, the difference lies in a small group of negative reviews: about 1 in 10 reviews with the history frame did not recommend the game, against about 1 in 4 without it. The odds ratio of 2.97 sounds large, but its interval runs from 1.24 to 7.11, so the true difference could be modest. The exploratory check, with $\phi$ = .12 and *p* = .181, shows that the difference shrinks once reviews about change are set aside.
+
+RQ1's association was significant and the strongest in the study, Cramér's *V* = .51, 95% CI [.33, .65], with power above .99.
+
+
+## Implications
+
+For studios that rebuild a game, these results suggest that the history of the rebuild may stay in reviews for years. Five years after launch, most reviewers still placed the game against its past. Reviews that told the story of its improvement recommended it. The reviews against it point to what an update can cost: features players already used, such as key bindings and bases, that an update broke or changed. A studio adding content can protect what its players have built and learned.
+
+For platforms, two features of the data matter to anyone who reads reviews. A review's text can be edited years after it was posted, and 39 of the 165 sampled reviews had been, so a review listed under one update may describe a later version of the game. And two reviews marked as English were written in other languages, so a platform's language field is a label that can be wrong, not a reading of the text. Readers comparing reviews across updates need to know which version each review describes.
+
+## Limits
+
+<!--
+Write here: the study's limits, stated honestly. Include:
+- the single-coder design: one person coded every case,
+- the second-coder counterfactual: what a second coder would have added, and which finding
+  is most at risk without one.
+-->
+
+No person coded the reviews. Two AI coding runs did, and they agreed closely. Yet agreement between two models shows that the codebook can be applied the same way twice, not that a person would apply it the same way. A study with one coder has no check at all; this one has a check that may share the blind spots of its coder, because both models come from one company and may read the codebook in similar ways. A human second coder would add the most useful test: whether a person draws the line between the history frame, change, and content where the models drew it.
+
+The finding most at risk is H2. It rests on the history frame. The exploratory check shows that it rests in large part on reviews centered on change. The boundary between change and content is where the two runs disagreed most: 20 of the 22 disagreements on main subject involved change. If a human coder read the history frame more narrowly, or moved reviews from change to content, the support for H2 could shrink further.
+
+The sample sets other limits. It holds 165 reviews of one game, written in English on Steam, of 20 words or more, in three 15-day windows, so it speaks for reviewers of No Man's Sky at those times and not for players in general. Only 25 reviews did not recommend the game, which kept the tests of H2 and RQ1 small and left H1 with low power. Finally, a review's text shows what its writer mentioned, not what they expected: the history frame is a sign of a reference point, not a measure of an expectation, and a cross-sectional sample cannot show that the reference point caused the verdict.
