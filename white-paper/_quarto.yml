@@ -7,6 +7,8 @@ book:
   author: "Alex P. Leith"
   # The PDF is always docs/white-paper.pdf, whatever your title is.
   output-file: "white-paper"
+  # A button on your site that opens this PDF.
+  downloads: [pdf]
   chapters:
     - index.qmd
     - 01-introduction.qmd
@@ -34,5 +36,6 @@ execute:
 format:
   html:
     theme: cosmo
+    css: styles.css
   pdf:
     documentclass: scrreprt
